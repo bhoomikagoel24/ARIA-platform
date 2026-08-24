@@ -1,0 +1,163 @@
+/*
+  ARIA DESIGN TOKENS
+  ------------------
+  Single source of truth for the visual language. Components never
+  hardcode a color, size, or duration — they consume these variables
+  through the Tailwind config in tailwind.config.ts.
+
+  Naming: the accent hue is called "signal" throughout the system
+  (--color-signal), not "primary" or "brand". ARIA's job is extracting
+  signal from noisy literature — the accent name reflects what the
+  platform does, not generic UI convention.
+*/
+
+:root {
+  /* ---------- Typography ---------- */
+  --font-sans: "Inter", -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-display: 3.5rem;   /* 56px — hero title */
+  --text-h1: 2.5rem;        /* 40px — section titles */
+  --text-h2: 1.875rem;      /* 30px — subsection titles */
+  --text-h3: 1.25rem;       /* 20px — card / component titles */
+  --text-body: 1rem;        /* 16px */
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-caption: 0.75rem;  /* 12px — labels, metadata, badges */
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-display: 1.05;
+
+  /* ---------- Spacing (8pt system) ---------- */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-12: 6rem;    /* 96px */
+  --space-16: 8rem;    /* 128px */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* ---------- Motion ---------- */
+  /* Durations are named by intent, not just speed, because in Module 7
+     every animation must map to something the system is "doing". */
+  --duration-micro: 120ms;      /* hover/focus feedback */
+  --duration-base: 240ms;       /* standard transitions, panel open/close */
+  --duration-slow: 480ms;       /* section reveals, theme cross-fade */
+  --duration-execution: 800ms;  /* pipeline node activation / data packet travel */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---------- Z-index ---------- */
+  --z-base: 0;
+  --z-dropdown: 20;
+  --z-nav: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+}
+
+/*
+  LIGHT THEME
+  Warm-neutral white rather than pure #FFFFFF background (reduces glare
+  on long technical reading), paired with a cool signal-blue accent —
+  deliberately not the cream+terracotta combination common in generic
+  AI-generated pages, and not a copy of any single referenced brand.
+*/
+:root,
+[data-theme="light"] {
+  --color-bg: #FAFAF9;
+  --color-bg-secondary: #F1F1EF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-border: #E6E6E3;
+  --color-border-strong: #D4D4D0;
+
+  --color-fg: #14141A;
+  --color-fg-secondary: #4B4B54;
+  --color-fg-muted: #8A8A92;
+
+  --color-signal: #2F55D4;
+  --color-signal-fg: #FFFFFF;
+  --color-signal-muted: #EBF0FF;
+
+  --color-success: #16794F;
+  --color-warning: #9A6300;
+  --color-error: #B3261E;
+
+  --shadow-card: 0 1px 2px rgba(20, 20, 26, 0.04), 0 1px 1px rgba(20, 20, 26, 0.03);
+  --shadow-card-hover: 0 8px 24px rgba(20, 20, 26, 0.08), 0 2px 6px rgba(20, 20, 26, 0.04);
+  --shadow-panel: 0 16px 48px rgba(20, 20, 26, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(47, 85, 212, 0.16), 0 0 24px rgba(47, 85, 212, 0.12);
+}
+
+/*
+  DARK THEME
+  Near-black rather than pure black, so panels and elevation are still
+  legible. The signal accent shifts brighter to maintain contrast against
+  the dark surface rather than reusing the light-mode hex value.
+*/
+[data-theme="dark"] {
+  --color-bg: #0A0A0D;
+  --color-bg-secondary: #101014;
+  --color-surface: #15151B;
+  --color-surface-raised: #1B1B22;
+  --color-border: #26262E;
+  --color-border-strong: #34343E;
+
+  --color-fg: #F2F2F5;
+  --color-fg-secondary: #A8A8B3;
+  --color-fg-muted: #6E6E78;
+
+  --color-signal: #5B84FF;
+  --color-signal-fg: #0A0A0D;
+  --color-signal-muted: #16203F;
+
+  --color-success: #33C481;
+  --color-warning: #E0A930;
+  --color-error: #F0645C;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-panel: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(91, 132, 255, 0.25), 0 0 32px rgba(91, 132, 255, 0.18);
+}
+
+/* Respect user motion preference at the token level, not per-component */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-execution: 0ms;
+  }
+}
+
+/*
+  Cross-fade on theme switch. Applied to <html> for --duration-slow (480ms)
+  by ThemeContext, then removed — NOT left on permanently, because a
+  transition on every element at all times is expensive and would also
+  fight with the animation system's own per-element transitions (Module 7
+  requires motion to be deliberate, not ambient/global).
+*/
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition:
+    background-color var(--duration-slow) var(--ease-standard),
+    border-color var(--duration-slow) var(--ease-standard),
+    color var(--duration-slow) var(--ease-standard),
+    fill var(--duration-slow) var(--ease-standard),
+    stroke var(--duration-slow) var(--ease-standard) !important;
+}

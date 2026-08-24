@@ -1,0 +1,64 @@
+@import "./tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    transition: background-color var(--duration-slow) var(--ease-standard),
+      color var(--duration-slow) var(--ease-standard);
+  }
+
+  /* Visible, consistent focus ring everywhere — required by Accessibility Strategy */
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background-color: var(--color-signal-muted);
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  /*
+    Shell-level identity signal: a faint dot grid tinted with the signal
+    accent, not neutral grey — this is chrome (applies before any section
+    content exists), not a Hero decoration, so it stays understated:
+    one radial fade, no motion, no glow. Hero (Module 2) owns the fuller
+    "alive" background treatment on top of this.
+  */
+  .bg-grid {
+    background-size: 28px 28px;
+    background-position: -14px -14px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, black 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, black 0%, transparent 75%);
+  }
+
+  [data-theme="light"] .bg-grid {
+    background-image: radial-gradient(rgba(47, 85, 212, 0.14) 1px, transparent 1px);
+  }
+
+  [data-theme="dark"] .bg-grid {
+    background-image: radial-gradient(rgba(91, 132, 255, 0.16) 1px, transparent 1px);
+  }
+
+  /* Screen-reader-only utility for section landmarks / skip links */
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+}

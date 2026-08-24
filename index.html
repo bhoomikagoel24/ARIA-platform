@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARIA — Autonomous Research Intelligence Agent</title>
+    <meta
+      name="description"
+      content="ARIA is a production-grade multi-agent AI platform for autonomous literature review, cross-paper reasoning, and research intelligence."
+    />
+    <!--
+      Theme is resolved before React mounts to avoid a flash of the wrong
+      theme on load. This inline script is intentionally tiny and blocking.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("aria-theme");
+          var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var resolved = stored === "light" || stored === "dark" ? stored : (systemDark ? "dark" : "light");
+          document.documentElement.classList.add(resolved);
+          document.documentElement.setAttribute("data-theme", resolved);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
