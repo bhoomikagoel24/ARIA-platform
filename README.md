@@ -2,7 +2,7 @@
 
 The official showcase site for [ARIA](https://github.com/bhoomikagoel24/agentic-ai-research-system) — an autonomous multi-agent research intelligence system built with LangGraph, persistent semantic memory, and cross-paper reasoning.
 
-**Live site:** _add your Vercel URL here after deploying_
+**Live site:** [_ARIA-platform_](https://aria-platform-five.vercel.app/)
 
 ## Stack
 
